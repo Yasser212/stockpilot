@@ -1,0 +1,9 @@
+services:
+  backend:
+    build: .
+    working_dir: /app
+    volumes:
+      - ./backend:/app
+    command: ["php", "-S", "0.0.0.0:8000", "-t", "public"]
+    ports:
+      - "127.0.0.1:8080:8000"
