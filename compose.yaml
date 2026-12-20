@@ -7,3 +7,23 @@ services:
     command: ["php", "-S", "0.0.0.0:8000", "-t", "public"]
     ports:
       - "127.0.0.1:8080:8000"
+    depends_on:
+      database:
+        condition: service_healthy
+
+  database:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: stockpilot
+      POSTGRES_USER: stockpilot
+      POSTGRES_PASSWORD: stockpilot
+    volumes:
+      - database_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "stockpilot", "-d", "stockpilot"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+volumes:
+  database_data:
